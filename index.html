@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Profil — Clavier Arabe Demo</title>
+  <link rel="stylesheet" href="clavier-arabe.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 260px;
+      background: linear-gradient(135deg, #f8e4a1 0%, #f3b8c8 55%, #d9a7eb 100%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+    }
+
+    .card-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Left Panel: Moroccan Flag Illustration */
+    .flag-panel {
+      background: #991b1b;
+      color: #ffffff;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flag-badge {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .flag-art {
+      width: 225px;
+      height: 150px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+      margin: 24px 0;
+    }
+
+    .flag-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .flag-panel h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .flag-panel p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Right Panel: Multi-section Form */
+    .form-panel {
+      padding: 32px 36px;
+    }
+
+    .form-header {
+      margin-bottom: 24px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 14px;
+    }
+
+    .form-header h1 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+      color: #0f172a;
+    }
+
+    .form-header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .section-block {
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ar-hint {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    input[dir="rtl"] {
+      font-size: 1.02rem;
+    }
+
+    .submit-row {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 8px;
+    }
+
+    .btn-submit {
+      background: #ea4c89;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background: #df3978;
+    }
+
+    @media (max-width: 860px) {
+      .card-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .form-panel {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card-shell">
+    <!-- Left Column: Moroccan Flag Illustration -->
+    <aside class="flag-panel">
+      <span class="flag-badge">Royaume du Maroc</span>
+
+     <div class="flag-art" aria-label="Drapeau du Maroc">
+  <svg viewBox="0 0 300 200" role="img" aria-label="Drapeau du Maroc">
+    <rect width="300" height="200" fill="#C1272D" />
+    <!-- 5 vertices around center (150, 100) with radius 52:
+         P1: (150.0, 48.0)   [top]
+         P2: (199.5, 83.9)   [top-right]
+         P3: (180.6, 142.1)  [bottom-right]
+         P4: (119.4, 142.1)  [bottom-left]
+         P5: (100.5, 83.9)   [top-left]
+         Pentagram path: P1 -> P3 -> P5 -> P2 -> P4 -> close -->
+    <polygon
+      points="150,48 180.6,142.1 100.5,83.9 199.5,83.9 119.4,142.1"
+      fill="none"
+      stroke="#006233"
+      stroke-width="6.5"
+      stroke-linejoin="round"
+    />
+  </svg>
+</div>
+
+      <div>
+        <h2>Mon Profil</h2>
+        <p>Renseignez vos informations de compte, d'état civil et de coordonnées.</p>
+      </div>
+    </aside>
+
+    <!-- Right Column: Form Sections 01, 02, 03 -->
+    <form class="form-panel" id="profil-form">
+      <div class="form-header">
+        <h1>Création / Mise à jour du profil</h1>
+        <p>Cliquez sur un champ en arabe pour afficher le clavier flottant.</p>
+      </div>
+
+      <!-- 01 Informations du compte -->
+      <section class="section-block">
+        <div class="section-title">
+          <span class="step-pill">01</span>
+          <span>Informations du compte</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="cni">
+              <span>Numéro CNI</span>
+              <span class="ar-hint" dir="rtl">رقم البطاقة الوطنية</span>
+            </label>
+            <input id="cni" name="cni" type="text" placeholder="Ex: AB123456" required />
+          </div>
+
+          <div class="field">
+            <label for="email">
+              <span>Adresse email</span>
+              <span class="ar-hint" dir="rtl">البريد الإلكتروني</span>
+            </label>
+            <input id="email" name="email" type="email" placeholder="nom@exemple.ma" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Informations personnelles -->
+      <section class="section-block">
+        <div class="section-title">
+          <span class="step-pill">02</span>
+          <span>Informations personnelles</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="civilite">
+              <span>Civilité</span>
+              <span class="ar-hint" dir="rtl">الحالة المدنية</span>
+            </label>
+            <select id="civilite" name="civilite">
+              <option value="Monsieur">Monsieur</option>
+              <option value="Madame">Madame</option>
+              <option value="Mademoiselle">Mademoiselle</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="date-naissance">
+              <span>Date de naissance</span>
+              <span class="ar-hint" dir="rtl">تاريخ الميلاد</span>
+            </label>
+            <input id="date-naissance" name="dateNaissance" type="date" />
+          </div>
+
+          <div class="field">
+            <label for="nom-fr">
+              <span>Nom (Français)</span>
+              <span class="ar-hint" dir="rtl">الاسم العائلي</span>
+            </label>
+            <input id="nom-fr" name="nomFr" type="text" placeholder="Nom de famille" />
+          </div>
+
+          <div class="field">
+            <label for="prenom-fr">
+              <span>Prénom (Français)</span>
+              <span class="ar-hint" dir="rtl">الاسم الشخصي</span>
+            </label>
+            <input id="prenom-fr" name="prenomFr" type="text" placeholder="Prénom" />
+          </div>
+
+          <div class="field">
+            <label for="nom-ar">
+              <span dir="rtl">الاسم العائلي</span>
+              <span class="ar-hint">Nom (Arabe)</span>
+            </label>
+            <input
+              id="nom-ar"
+              name="nomAr"
+              type="text"
+              dir="rtl"
+              placeholder="الاسم العائلي"
+              data-arabic-keyboard="true"
+            />
+          </div>
+
+          <div class="field">
+            <label for="prenom-ar">
+              <span dir="rtl">الاسم الشخصي</span>
+              <span class="ar-hint">Prénom (Arabe)</span>
+            </label>
+            <input
+              id="prenom-ar"
+              name="prenomAr"
+              type="text"
+              dir="rtl"
+              placeholder="الاسم الشخصي"
+              data-arabic-keyboard="true"
+            />
+          </div>
+
+          <div class="field full">
+            <label for="lieu-naissance">
+              <span>Lieu de naissance</span>
+              <span class="ar-hint" dir="rtl">مكان الميلاد</span>
+            </label>
+            <input id="lieu-naissance" name="lieuNaissance" type="text" placeholder="Ville de naissance" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Coordonnées -->
+      <section class="section-block">
+        <div class="section-title">
+          <span class="step-pill">03</span>
+          <span>Coordonnées</span>
+        </div>
+        <div class="grid-2">
+          <div class="field full">
+            <label for="adresse">
+              <span>Adresse complète</span>
+              <span class="ar-hint" dir="rtl">العنوان الكامل</span>
+            </label>
+            <input id="adresse" name="adresse" type="text" placeholder="Votre adresse complète" />
+          </div>
+
+          <div class="field">
+            <label for="ville">
+              <span>Ville</span>
+              <span class="ar-hint" dir="rtl">المدينة</span>
+            </label>
+            <input id="ville" name="ville" type="text" placeholder="Votre ville" />
+          </div>
+
+          <div class="field">
+            <label for="telephone">
+              <span>Téléphone</span>
+              <span class="ar-hint" dir="rtl">رقم الهاتف</span>
+            </label>
+            <input id="telephone" name="telephone" type="tel" placeholder="06 XX XX XX XX" />
+          </div>
+        </div>
+      </section>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-submit">Enregistrer mon profil</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="clavier-arabe.js"></script>
+  <script>
+    new ClavierArabe();
+
+    document.getElementById("profil-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      console.log("Profil soumis :", data);
+      alert("Données du profil enregistrées dans la console.");
+    });
+  </script>
+</body>
+</html>
